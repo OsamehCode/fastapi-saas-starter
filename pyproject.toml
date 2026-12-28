@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastapi-saas-starter"
+version = "0.1.0"
+description = "FastAPI SaaS backend starter: register/login, bearer-token auth, user CRUD on SQLite, stdlib-only core."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Osameh Zabihizadeh" }]
+keywords = ["fastapi", "saas", "starter", "authentication", "sqlite", "jwt", "rest-api"]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://github.com/OsamehCode/fastapi-saas-starter"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
